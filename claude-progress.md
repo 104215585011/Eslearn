@@ -54,3 +54,4 @@
 - Codex2 验证：npx tsc --noEmit、npm run lint、npm run build 全通过。
 - TICK-001-project-logic-audit 已按当前代码与迁移重新核对，状态已更新为 closed。
 - 结论更新：教材页与 admin marker 页现在已经会走 unit.pdf_path；当前主要风险转移到真实 PDF 文本层、真实 pdf_path 数据格式、以及划词翻译保存链路的 RLS/user_id。
+- TICK-002-ui-review 已完成 UI 评审并关闭，当前最高优先级前端问题是用户可见乱码、导航 test-id 假链接和语言不统一。

@@ -21,3 +21,6 @@
 [2026-05-12 15:22] Codex2 | tsc + lint + build 通过，关�?TICK-003 | tickets/TICK-003-fix-pdf-url.md, feature_list.json, claude-progress.md, session-handoff.md
 [2026-05-12 15:32] Codex1 | 开始复�?TICK-001 | tickets/TICK-001-project-logic-audit.md, eslearn/app/textbook/[unitId]/[pageNum]/page.tsx
 [2026-05-12 15:48] Codex2 | 根据最新代码结果重�?TICK-001 并关�?ticket | tickets/TICK-001-project-logic-audit.md
+[2026-05-12 16:00] Claude1 | 创建 TICK-004，分配给 Codex1 | tickets/TICK-004-fix-vocabulary-user-id.md
+[2026-05-12 16:50] Claude2 | 开�?TICK-002 UI 评审 | tickets/TICK-002-ui-review.md
+[2026-05-12 17:10] Claude2 | 完成 TICK-002 UI 评审并关�?ticket | tickets/TICK-002-ui-review.md
