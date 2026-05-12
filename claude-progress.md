@@ -52,3 +52,5 @@
 - TICK-003-fix-pdf-url 已完成 Codex1 开发和 Codex2 测试，状态已更新为 closed。
 - 修复点：教材页与 /admin/markers/[unitId] 不再总是使用测试 PDF，改为优先走 unit.pdf_path，仅在空值时兜底到测试 PDF。
 - Codex2 验证：npx tsc --noEmit、npm run lint、npm run build 全通过。
+- TICK-001-project-logic-audit 已按当前代码与迁移重新核对，状态已更新为 closed。
+- 结论更新：教材页与 admin marker 页现在已经会走 unit.pdf_path；当前主要风险转移到真实 PDF 文本层、真实 pdf_path 数据格式、以及划词翻译保存链路的 RLS/user_id。

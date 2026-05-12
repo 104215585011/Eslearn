@@ -19,3 +19,5 @@
 [2026-05-12 15:12] Codex1 | tsc + lint 通过，TICK-003 交给 Codex2 测试 | tickets/TICK-003-fix-pdf-url.md
 [2026-05-12 15:18] Codex2 | 开始测�?TICK-003 | tickets/TICK-003-fix-pdf-url.md
 [2026-05-12 15:22] Codex2 | tsc + lint + build 通过，关�?TICK-003 | tickets/TICK-003-fix-pdf-url.md, feature_list.json, claude-progress.md, session-handoff.md
+[2026-05-12 15:32] Codex1 | 开始复�?TICK-001 | tickets/TICK-001-project-logic-audit.md, eslearn/app/textbook/[unitId]/[pageNum]/page.tsx
+[2026-05-12 15:48] Codex2 | 根据最新代码结果重�?TICK-001 并关�?ticket | tickets/TICK-001-project-logic-audit.md
