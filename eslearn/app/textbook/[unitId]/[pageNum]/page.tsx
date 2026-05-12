@@ -33,7 +33,7 @@ export default async function TextbookPage({ params }: TextbookPageProps) {
     getUnit(params.unitId),
   ]);
   await recordReadingProgress(params.unitId, currentPage, unit?.total_pages ?? null);
-  const pdfUrl = process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  const pdfUrl = buildPdfUrl(unit?.pdf_path ?? null);
 
   return (
     <main className="min-h-screen bg-stone-100">
@@ -132,7 +132,7 @@ async function getUnit(unitId: string) {
 
   const { data, error } = await supabase
     .from("units")
-    .select("id,total_pages")
+    .select("id,total_pages,pdf_path")
     .eq("id", unitId)
     .maybeSingle();
 
@@ -141,7 +141,28 @@ async function getUnit(unitId: string) {
     return null;
   }
 
-  return data as { id: string; total_pages: number | null } | null;
+  return data as {
+    id: string;
+    total_pages: number | null;
+    pdf_path: string | null;
+  } | null;
+}
+
+function buildPdfUrl(pdfPath: string | null | undefined) {
+  if (!pdfPath) {
+    return process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  }
+
+  if (pdfPath.startsWith("http") || pdfPath.startsWith("/")) {
+    return pdfPath;
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl) {
+    return process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  }
+
+  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/textbooks/${pdfPath}`;
 }
 
 async function recordReadingProgress(

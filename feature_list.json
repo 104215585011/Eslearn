@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "project": "EsLearn",
+    "description": "西语学习平台 - Next.js 14 + Supabase",
+    "last_updated": "2026-05-12",
+    "rule": "不要把未完成手动验收的功能标记为 passing；同一时间最多 1 个 in_progress。"
+  },
+  "verification_run": {
+    "date": "2026-05-12",
+    "automated": [
+      "node tests\\adminTools.test.mjs - passed, 3 tests",
+      "node tests\\authRoutes.test.mjs - passed, 2 tests",
+      "node tests\\homeProgress.test.mjs - passed, 2 tests",
+      "node tests\\phonicsPractice.test.mjs - passed, 3 tests",
+      "node tests\\localNotebookStore.test.mjs - passed, 4 tests",
+      "npm run build - passed",
+      "npm run lint - passed",
+      "npx tsc --noEmit - passed"
+    ],
+    "manual": "not_run",
+    "notes": "自动化验证覆盖纯逻辑、路由保护、首页汇总、语音练习、后台工具和类型/构建；尚未用真实 Supabase 账号、Storage 文件和浏览器逐项手动验收。"
+  },
+  "features": [
+    {
+      "id": "auth-flow",
+      "priority": 1,
+      "area": "auth",
+      "title": "用户认证流程",
+      "user_visible_behavior": "用户可以注册账号、登录、登出；未登录访问受保护页面自动跳转到登录页；登录后跳转回原目标页。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /auth/register，填写邮箱密码，提交后收到确认邮件",
+        "访问 /auth/login，用注册账号登录，成功后跳转到首页",
+        "未登录时访问 /vocabulary，确认跳转到 /auth/login",
+        "登录后点击登出，确认会话清除",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: authRoutes.test.mjs passed 2 tests; npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "Supabase 邮件验证、真实登录/登出流程尚未手动测试。"
+    },
+    {
+      "id": "home-progress",
+      "priority": 2,
+      "area": "home",
+      "title": "首页学习进度展示",
+      "user_visible_behavior": "登录用户访问首页可以看到自己的学习进度摘要，包括已完成单元数、词汇量、练习完成数和继续学习入口。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "登录后访问 /，页面正常渲染，无 console 报错",
+        "进度数据从 Supabase 正确读取并展示",
+        "刷新后数据保持一致",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: homeProgress.test.mjs passed 2 tests; npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "Supabase reading_progress/vocabulary/notes/practice_records 联合读取尚未用真实数据手动核对。"
+    },
+    {
+      "id": "phonics-alphabet",
+      "priority": 3,
+      "area": "phonics",
+      "title": "字母语音学习",
+      "user_visible_behavior": "用户访问 /phonics/alphabet，可以看到 27 个字母卡片，点击有 audio_path 的字母播放发音，并可顺序播放。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /phonics/alphabet，字母列表正常渲染",
+        "点击有音频的字母，Howler 正常播放",
+        "全部顺序播放时卡片高亮按顺序变化",
+        "移动端布局正常",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "alphabet.audio_path 仍需填入真实 Storage 音频路径后再手动验收。"
+    },
+    {
+      "id": "phonics-syllables",
+      "priority": 4,
+      "area": "phonics",
+      "title": "音节规则学习",
+      "user_visible_behavior": "用户访问 /phonics/syllables，可以查看音节规则，左侧导航定位规则，点击示例词时音节高亮。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /phonics/syllables，规则卡片正常渲染",
+        "左侧导航点击后滚动定位",
+        "示例词点击后高亮反馈",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "DOM 滚动和高亮交互尚未在浏览器中手动验收。"
+    },
+    {
+      "id": "phonics-practice",
+      "priority": 5,
+      "area": "phonics",
+      "title": "语音综合练习",
+      "user_visible_behavior": "用户访问 /phonics/practice，可以切换听音辨字和看字发音模式，完成练习后成绩写入 Supabase。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /phonics/practice，练习题目正常加载",
+        "听音辨字 10 题后显示得分和错误回顾",
+        "Read & Speak 自评后下一题权重变化",
+        "练习记录写入 practice_records",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: phonicsPractice.test.mjs passed 3 tests; npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "真实 Supabase 写入和浏览器端流程尚未手动验收。"
+    },
+    {
+      "id": "vocabulary-learn",
+      "priority": 6,
+      "area": "vocabulary",
+      "title": "词汇学习",
+      "user_visible_behavior": "用户访问 /vocabulary，可以搜索、筛选、排序生词，查看释义、例句、备注并跳回教材页。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /vocabulary，词汇列表正常加载",
+        "搜索和按单元筛选正常",
+        "点击词条显示右侧详情",
+        "跳回教材链接正确",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "真实用户数据隔离与搜索筛选交互尚未手动验收。"
+    },
+    {
+      "id": "notes-crud",
+      "priority": 7,
+      "area": "notes",
+      "title": "康奈尔笔记",
+      "user_visible_behavior": "用户访问 /notes/[unitId]，可以查看本单元生词、句子标注并编辑 free note 和 summary，数据保存到 Supabase。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /notes/[unitId]，笔记页面正常加载",
+        "Tiptap 编辑器正常渲染",
+        "输入内容后自动保存到 notes",
+        "刷新后内容保持",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "Tiptap 自动保存与 RLS 下的 notes upsert 尚未手动验收。"
+    },
+    {
+      "id": "textbook-viewer",
+      "priority": 8,
+      "area": "textbook",
+      "title": "教材 PDF 阅读",
+      "user_visible_behavior": "用户访问 /textbook/[unitId]/[pageNum]，可以阅读 PDF、翻页、播放触发点音频、标注生词/句子并记录进度。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问教材页，PDF 正常渲染",
+        "翻页功能正常",
+        "audio_trigger 点击播放",
+        "标注生词/句子写入 Supabase",
+        "reading_progress 自动更新",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12. TICK-003 fixed PDF URL source selection in textbook/admin marker pages; Codex2 also passed build verification on 2026-05-12.",
+      "notes": "PDF 渲染、音频播放、标注写入和阅读进度更新尚未在浏览器 + Supabase 真实数据中手动验收；需继续手动验证真实 unit.pdf_path 和划词翻译弹窗。"
+    },
+    {
+      "id": "admin-units",
+      "priority": 9,
+      "area": "admin",
+      "title": "管理后台 - 单元与触发点管理",
+      "user_visible_behavior": "管理员访问 /admin/units 可以创建/编辑单元；访问 /admin/markers/[unitId] 可以确认、删除、修改或添加音频触发点。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "以管理员账号访问 /admin，鉴权正常",
+        "访问 /admin/units，单元列表正常加载",
+        "创建单元后出现在列表",
+        "编辑单元后数据更新",
+        "触发点确认/删除/手动添加正常",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: adminTools.test.mjs passed 3 tests; npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "admin_users 权限、PDF 上传、触发点写入和 Storage 读取尚未手动验收。"
+    },
+    {
+      "id": "admin-audio",
+      "priority": 10,
+      "area": "admin",
+      "title": "管理后台 - 音频管理",
+      "user_visible_behavior": "管理员访问 /admin/audio，可以批量上传音频到 Supabase Storage，识别轨道编号，预览和删除音频。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "访问 /admin/audio，音频列表正常加载",
+        "上传音频后出现在列表",
+        "轨道编号识别正确",
+        "预览播放正常",
+        "删除音频正常",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: adminTools.test.mjs passed track parsing and marker stats tests; npm run build/lint and npx tsc --noEmit passed on 2026-05-12.",
+      "notes": "Supabase Storage 上传/删除/预览尚未用真实文件手动验收。"
+    },
+    {
+      "id": "inline-translation",
+      "priority": 11,
+      "area": "textbook",
+      "title": "教材内划词翻译",
+      "user_visible_behavior": "用户在 PDF 文本层选中内容后，可以看到翻译弹窗并把词条加入生词本。",
+      "status": "implemented_pending_manual",
+      "verification": [
+        "选中文本后弹窗出现",
+        "翻译 API 返回结果",
+        "加入生词本写入 Supabase",
+        "npm run lint 无报错",
+        "npx tsc --noEmit 无报错"
+      ],
+      "evidence": "Automated: npm run build/lint and npx tsc --noEmit passed on 2026-05-12 after adding app/api/translate, app/actions/vocabulary, TranslationPopup, and PdfPage changes.",
+      "notes": "这是当前工作区新增但未提交的功能；翻译服务真实返回质量和加入生词本流程尚未手动验收。"
+    }
+  ]
+}

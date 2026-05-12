@@ -37,9 +37,7 @@ export default async function AdminMarkersPage({ params }: MarkersPageProps) {
   }
 
   const unit = unitResult.data;
-  const pdfUrl = unit.pdf_path?.startsWith("/")
-    ? unit.pdf_path
-    : process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  const pdfUrl = buildPdfUrl(unit.pdf_path);
 
   return (
     <main>
@@ -65,4 +63,21 @@ export default async function AdminMarkersPage({ params }: MarkersPageProps) {
       </div>
     </main>
   );
+}
+
+function buildPdfUrl(pdfPath: string | null | undefined) {
+  if (!pdfPath) {
+    return process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  }
+
+  if (pdfPath.startsWith("http") || pdfPath.startsWith("/")) {
+    return pdfPath;
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl) {
+    return process.env.NEXT_PUBLIC_TEST_PDF_URL ?? LOCAL_TEST_PDF_URL;
+  }
+
+  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/textbooks/${pdfPath}`;
 }
