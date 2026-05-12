@@ -24,3 +24,5 @@
 [2026-05-12 16:00] Claude1 | 创建 TICK-004，分配给 Codex1 | tickets/TICK-004-fix-vocabulary-user-id.md
 [2026-05-12 16:50] Claude2 | 开�?TICK-002 UI 评审 | tickets/TICK-002-ui-review.md
 [2026-05-12 17:10] Claude2 | 完成 TICK-002 UI 评审并关�?ticket | tickets/TICK-002-ui-review.md
+[2026-05-12 17:20] Claude1 | TICK-002 评审结果确认：乱码为误报，真实P1为导航假链接 | tickets/TICK-002-ui-review.md
+[2026-05-12 17:20] Claude1 | 创建 TICK-005，分配给 Codex1 | tickets/TICK-005-fix-navbar-links.md

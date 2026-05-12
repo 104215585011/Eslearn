@@ -6,6 +6,12 @@ import type { PageSize } from "@/lib/pdf/utils";
 import type { PageMarker } from "@/types";
 import { AnnotationLayer } from "./AnnotationLayer";
 import { InteractionLayer } from "./InteractionLayer";
+import { TranslationPopup } from "./TranslationPopup";
+
+type SelectionPopup = {
+  word: string;
+  rect: DOMRect;
+};
 
 type PdfPageProps = {
   pageNumber: number;
@@ -22,6 +28,17 @@ export function PdfPage({
 }: PdfPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pageSize, setPageSize] = useState<PageSize | null>(null);
+  const [selectionPopup, setSelectionPopup] = useState<SelectionPopup | null>(null);
+
+  function handleMouseUp() {
+    const selection = window.getSelection();
+    const text = selection?.toString().trim();
+    if (!text) return;
+    const range = selection?.getRangeAt(0);
+    if (!range) return;
+    const rect = range.getBoundingClientRect();
+    setSelectionPopup({ word: text, rect });
+  }
 
   function handleRenderStart() {
     setPageSize(null);
@@ -47,6 +64,7 @@ export function PdfPage({
       className="relative inline-block overflow-hidden bg-white shadow-sm ring-1 ring-stone-200"
       data-page-number={pageNumber}
       data-unit-id={unitId}
+      onMouseUp={handleMouseUp}
     >
       <Page
         pageNumber={pageNumber}
@@ -76,6 +94,16 @@ export function PdfPage({
             markers={markers}
           />
         </>
+      ) : null}
+
+      {selectionPopup ? (
+        <TranslationPopup
+          word={selectionPopup.word}
+          anchorRect={selectionPopup.rect}
+          unitId={unitId}
+          pageNum={pageNumber}
+          onClose={() => setSelectionPopup(null)}
+        />
       ) : null}
     </div>
   );
